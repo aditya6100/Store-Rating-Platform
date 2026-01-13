@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+// Enum for user roles
+enum UserRole {
+  SYSTEM_ADMIN
+  NORMAL_USER
+  STORE_OWNER
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String    @db.VarChar(60)
+  email        String    @unique
+  passwordHash String    @map("password_hash") // Stores hashed password
+  address      String    @db.VarChar(400)
+  role         UserRole  @default(NORMAL_USER) // Default role changed to reflect existing data
+
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @default(now()) @map("updated_at")
+  refreshToken String?   @map("refresh_token")
+
+  // Relations
+  ownedStores  Store[]
+  ratings      Rating[]
+
+  @@index([email, role]) // Index on searchable fields
+  @@map("users") // Map model name to table name
+}
+
+model Store {
+  id          String   @id @default(uuid())
+  name        String
+  email       String   @unique
+  address     String   @db.VarChar(400)
+  ownerId     String   @map("owner_id")
+
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @default(now()) @map("updated_at")
+
+  // Relations
+  owner       User     @relation(fields: [ownerId], references: [id])
+  ratings     Rating[]
+
+  @@index([name, address]) // Index on searchable fields
+  @@map("stores") // Map model name to table name
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  storeId   String   @map("store_id")
+  rating    Int      @default(1) @db.SmallInt // Rating from 1 to 5
+  comment   String?  // Optional comment for the rating
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @default(now()) @map("updated_at")
+
+  // Relations
+  user      User     @relation(fields: [userId], references: [id])
+  store     Store    @relation(fields: [storeId], references: [id])
+
+  @@unique([userId, storeId]) // Ensures one rating per user per store
+  @@map("ratings") // Map model name to table name
+}
