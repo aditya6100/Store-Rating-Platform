@@ -80,7 +80,7 @@ const AdminStoresPage: React.FC = () => {
                         <Typography sx={{ mt: 2, ml: 2 }}>No stores found.</Typography>
                     ) : (
                         rows.map((store) => (
-                            <Grid key={store.id} xs={12} sm={6} md={4} lg={3}>
+                            <Grid item key={store.id} xs={12} sm={6} md={4} lg={3} component={Grid as any}>
                                 <StoreCard
                                     store={store}
                                     userRole={user?.role as UserRole} // Pass the current user's role
