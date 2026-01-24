@@ -11,7 +11,7 @@ import AddStoreModal from '../../components/admin/AddStoreModal'; // Import AddS
 const AdminStoresPage: React.FC = () => {
     const { user } = useAuth(); // Get current user from auth context
     const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({ page: 0, pageSize: 5 });
-    const [queryOptions, setQueryOptions] = useState({
+    const [queryOptions] = useState({
         sortModel: [] as GridSortModel,
         filterModel: { items: [] } as GridFilterModel,
     });
@@ -80,7 +80,7 @@ const AdminStoresPage: React.FC = () => {
                         <Typography sx={{ mt: 2, ml: 2 }}>No stores found.</Typography>
                     ) : (
                         rows.map((store) => (
-                            <Grid item key={store.id} xs={12} sm={6} md={4} lg={3}>
+                            <Grid key={store.id} xs={12} sm={6} md={4} lg={3}>
                                 <StoreCard
                                     store={store}
                                     userRole={user?.role as UserRole} // Pass the current user's role
@@ -97,7 +97,7 @@ const AdminStoresPage: React.FC = () => {
                     <Pagination
                         count={Math.ceil(rowCount / paginationModel.pageSize)}
                         page={paginationModel.page + 1}
-                        onChange={(event, value) => setPaginationModel(prev => ({ ...prev, page: value - 1 }))}
+                        onChange={(_, value) => setPaginationModel(prev => ({ ...prev, page: value - 1 }))}
                         color="primary"
                     />
                 </Box>

@@ -4,7 +4,6 @@ import storeService, { type Store } from '../../services/storeService';
 import ratingService from '../../services/ratingService';
 import { Alert, Box, Button, TextField, Typography, Modal, Rating, Grid, CircularProgress, Pagination } from '@mui/material';
 import { useDebounce } from 'use-debounce';
-import StarIcon from '@mui/icons-material/Star';
 import StoreCard from '../../components/StoreCard';
 import { UserRole } from '../../types/user';
 import { useAuth } from '../../hooks/useAuth';
@@ -118,7 +117,7 @@ const StoreListPage: React.FC = () => {
                         <Typography sx={{ mt: 2, ml: 2 }}>No stores found.</Typography>
                     ) : (
                         rows.map((store) => (
-                            <Grid item key={store.id} xs={12} sm={6} md={4} lg={3}>
+                            <Grid key={store.id} xs={12} sm={6} md={4} lg={3}>
                                 <StoreCard
                                     store={store}
                                     userRole={user?.role as UserRole} // Pass the current user's role
@@ -136,7 +135,7 @@ const StoreListPage: React.FC = () => {
                     <Pagination
                         count={Math.ceil(rowCount / paginationModel.pageSize)}
                         page={paginationModel.page + 1}
-                        onChange={(event, value) => setPaginationModel(prev => ({ ...prev, page: value - 1 }))}
+                        onChange={(_, value) => setPaginationModel(prev => ({ ...prev, page: value - 1 }))}
                         color="primary"
                     />
                 </Box>
