@@ -12,6 +12,7 @@ services:
           property: connectionString
   - type: worker
     name: db-migrate
+    runtime: node
     rootDir: backend
     buildCommand: npm install
     startCommand: npx prisma migrate deploy
@@ -28,10 +29,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: backend
-          property: url
+        value: $(backend.RENDER_EXTERNAL_URL)/api/v1
 databases:
   - name: database
     databaseName: store_rating_db_7k8r
