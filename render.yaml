@@ -2,6 +2,7 @@ services:
   - type: web
     name: backend
     runtime: node
+    nodeVersion: "22"
     rootDir: backend
     buildCommand: npm install && npm run build
     startCommand: npm run start:prod
@@ -23,6 +24,6 @@ services:
           property: url
 databases:
   - name: database
-    databaseName: roxiler
-    user: roxiler
+    databaseName: store_rating_db_7k8r
+    user: store_rating_db_7k8r_user
     plan: free
