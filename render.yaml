@@ -2,7 +2,6 @@ services:
   - type: web
     name: backend
     runtime: node
-    nodeVersion: "22"
     rootDir: backend
     buildCommand: set -e && npm install && npm run build
     startCommand: npm run start:prod
@@ -23,9 +22,10 @@ services:
           property: connectionString
   - type: web
     name: frontend
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
-    publishDir: dist
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
         fromService:
