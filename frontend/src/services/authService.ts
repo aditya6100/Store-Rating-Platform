@@ -1,7 +1,7 @@
 import axios from 'axios';
 import type { CreateUserDto, LoginDto } from '../types/auth';
 
-const API_URL = '/auth';
+const API_URL = '/api/v1/auth';
 
 // Define the shape of the login response
 interface LoginResponse {

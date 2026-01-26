@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = '/ratings';
+const API_URL = '/api/v1/ratings';
 
 export interface Rating {
     id?: string;
