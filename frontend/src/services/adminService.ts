@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = '/api/v1/admin';
+const API_URL = '/admin';
 
 interface DashboardStats {
   totalUsers: number;

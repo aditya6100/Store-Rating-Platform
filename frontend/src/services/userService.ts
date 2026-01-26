@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = '/api/v1/users';
+const API_URL = '/users';
 
 // This is a simplified User interface. The backend UserDto has more fields.
 export interface User {

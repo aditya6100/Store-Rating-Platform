@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = '/api/v1/stores';
+const API_URL = '/stores';
 
 export interface Store {
     id: string;
