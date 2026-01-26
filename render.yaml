@@ -21,7 +21,7 @@ services:
         fromDatabase:
           name: database
           property: connectionString
-  - type: static
+  - type: web
     name: frontend
     rootDir: frontend
     buildCommand: npm install && npm run build
