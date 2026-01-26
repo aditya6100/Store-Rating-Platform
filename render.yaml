@@ -11,7 +11,7 @@ services:
         fromDatabase:
           name: database
           property: connectionString
-  - type: job
+  - type: worker
     name: db-migrate
     rootDir: backend
     buildCommand: npm install
