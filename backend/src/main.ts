@@ -21,6 +21,12 @@ async function bootstrap() {
   // API Versioning
   app.setGlobalPrefix('api/v1');
 
+  app.enableCors({
+    origin: '*', // In a real production app, you should restrict this to your frontend's domain
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    credentials: true,
+  });
+
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap().catch((err) => console.error(err));
